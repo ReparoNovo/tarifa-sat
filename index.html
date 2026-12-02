@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-title" content="Reparo Novo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="boot.css?v=202612021203">
+<link rel="stylesheet" href="boot.css?v=202612021206">
 <script src="vendor/supabase-2.45.4.js"></script>
-<script src="config.js?v=202612021203"></script>
-<script src="shim.js?v=202612021203"></script>
+<script src="config.js?v=202612021206"></script>
+<script src="shim.js?v=202612021206"></script>
 </head><body>
 
 
@@ -869,7 +869,10 @@ const SE_STOCK = ['iPhone 13', 'iPhone 14 Pro', 'iPhone 15 Pro', 'iPhone 16'];
   // Más margen que la compatible y es batería original (con las de Esmovil estamos teniendo garantías). Stock en tienda: 13, 14, 15 y 16 (2 de cada).
   { const BD = {'iPhone 12 mini': 89, 'iPhone 12': 89, 'iPhone 12 Pro': 89, 'iPhone 12 Pro Max': 109, 'iPhone 13 mini': 99, 'iPhone 13': 99, 'iPhone 13 Pro': 109, 'iPhone 13 Pro Max': 109,
       'iPhone 14': 109, 'iPhone 14 Plus': 109, 'iPhone 14 Pro': 109, 'iPhone 14 Pro Max': 109, 'iPhone 15': 119, 'iPhone 15 Plus': 119, 'iPhone 15 Pro': 129, 'iPhone 15 Pro Max': 129,
-      'iPhone 16': 129, 'iPhone 16 Plus': 129, 'iPhone 16 Pro': 139, 'iPhone 16 Pro Max': 159, 'iPhone 16e': 119, 'iPhone 17': 109, 'iPhone 17 Pro': 119, 'iPhone 17 Pro Max': 119, 'iPhone 17e': 99};
+      'iPhone 16': 129, 'iPhone 16 Plus': 129, 'iPhone 16 Pro': 139, 'iPhone 16 Pro Max': 159, 'iPhone 16e': 119, 'iPhone 17': 129, 'iPhone 17 Pro': 139, 'iPhone 17 Pro Max': 139, 'iPhone 17e': 119};
+    // Batería compatible de la serie 17 (Miguel 02/12/2026): estaba a 69 € de relleno; se pone en la línea de la serie 16.
+    { const BC = {'iPhone 17': 109, 'iPhone 17 Pro': 119, 'iPhone 17 Pro Max': 129, 'iPhone 17e': 89};
+      Object.entries(BC).forEach(([n, p]) => { const m = by(n), it = m && m.items.find(x => x.r === 'Batería · Compatible'); if (it) { it.p = p; it.nota = 'Precio fijado por Miguel (02/12/2026), en la línea de la serie 16.'; } }); }
     const SIN_A = ['iPhone 12', 'iPhone 12 Pro', 'iPhone 13 mini', 'iPhone 14 Plus', 'iPhone 16 Pro']; // MobileSentrix sin grado A el 02/12/2026
     const r = 'Batería · Original desmontaje';
     Object.entries(BD).forEach(([n, p]) => { const m = by(n); if (!m || m.items.some(x => x.r === r)) return;
@@ -2034,5 +2037,5 @@ renderList();
 })();
 // ==== FIN REFERENCIAS ====
 </script>
-<script src="boot.js?v=202612021203"></script>
+<script src="boot.js?v=202612021206"></script>
 </body></html>
