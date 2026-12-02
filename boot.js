@@ -159,6 +159,7 @@
     } catch (e) { try { v = JSON.parse(LS.get('rn_vivo') || 'null'); } catch (_) {} }
     if (!v || !v.fecha || Date.now() - v.fecha > 4 * 864e5) return;
     const D = d.data;
+    window.RN_SAT = v.sat || {}; // la plantilla lo usa para piezas que crea ella (p. ej. Batería · Original desmontaje, 02/12/2026)
     try {
       (D.modelos || []).forEach(m => (m.items || []).forEach(it => { it.sat = (v.sat && v.sat[m.m + '|' + it.r]) || 0; }));
       if (v.piezas && Array.isArray(D.piezas)) D.piezas.forEach(x => { const p = v.piezas[x[3] + '|' + x[0] + '|' + x[2]]; if (p) { x[4] = p[0]; x[5] = p[1]; } });

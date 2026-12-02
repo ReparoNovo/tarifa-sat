@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-title" content="Reparo Novo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="boot.css?v=202612021206">
+<link rel="stylesheet" href="boot.css?v=202612021220">
 <script src="vendor/supabase-2.45.4.js"></script>
-<script src="config.js?v=202612021206"></script>
-<script src="shim.js?v=202612021206"></script>
+<script src="config.js?v=202612021220"></script>
+<script src="shim.js?v=202612021220"></script>
 </head><body>
 
 
@@ -877,7 +877,7 @@ const SE_STOCK = ['iPhone 13', 'iPhone 14 Pro', 'iPhone 15 Pro', 'iPhone 16'];
     const r = 'Batería · Original desmontaje';
     Object.entries(BD).forEach(([n, p]) => { const m = by(n); if (!m || m.items.some(x => x.r === r)) return;
       const nota = 'Batería original Apple de desmontaje, grado A (MobileSentrix): original y con más margen que la compatible.' + (SIN_A.includes(n) ? ' OJO: el 02/12 MobileSentrix no tenía grado A de este modelo; confirmar antes de dar cita.' : '') + ' Precio fijado por Miguel (02/12/2026).';
-      const it = {r, p, ts: '24 h', tw: null, wh: 6.5, prov: 'ms', nota, sat: 0, k: (n + '-' + r).toLowerCase().replace(/[^a-z0-9]+/g, '-')};
+      const it = {r, p, ts: '24 h', tw: null, wh: 6.5, prov: 'ms', nota, sat: (window.RN_SAT || {})[n + '|' + r] || 0, k: (n + '-' + r).toLowerCase().replace(/[^a-z0-9]+/g, '-')};
       const j = m.items.findIndex(x => x.r === 'Batería · Compatible'), o = m.items.findIndex(x => x.r === 'Batería · Original');
       m.items.splice(j >= 0 ? j + 1 : o >= 0 ? o : m.items.length, 0, it); }); }
   // ==== FIN BATERIA DESMONTAJE ====
@@ -2037,5 +2037,5 @@ renderList();
 })();
 // ==== FIN REFERENCIAS ====
 </script>
-<script src="boot.js?v=202612021206"></script>
+<script src="boot.js?v=202612021220"></script>
 </body></html>
