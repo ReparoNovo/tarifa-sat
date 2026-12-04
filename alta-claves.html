@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Claves de la web · Reparo Novo</title>
+<!-- Formulario de un solo uso: guarda las claves REST de WooCommerce / WordPress en Supabase (public.claves_srv)
+     a través de la Edge Function alta_claves_web. El token va en el #fragmento del enlace (no llega a GitHub).
+     Las claves nunca se guardan en este repo. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f6,#121214);--card:light-dark(#fff,#1d1d20);--ink:light-dark(#111,#eee);--sub:light-dark(#555,#aaa);--line:light-dark(#c9c9cf,#3a3a40)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:24px;line-height:1.15;margin:0 0 6px}
+p{margin:8px 0}.sub{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input{width:100%;font:16px ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+input:focus{outline:3px solid #2f6fed;outline-offset:1px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+button{margin-top:20px;width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:10px;background:#111;color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){button{background:#fff;color:#111}}
+button:disabled{opacity:.5}
+.msg{padding:12px 14px;border-radius:10px;margin-top:16px}
+.ok{background:#dff3e4;color:#0c4a1f}.ko{background:#fde3df;color:#7a1608}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Claves de la web</h1>
+<p class="sub">Conecta reparonovo.com con Supabase. Las claves se guardan directamente en Supabase; no las ve nadie más. Este enlace deja de funcionar al guardar.</p>
+
+<div id="cargando" class="msg">Comprobando enlace…</div>
+<div id="caducado" class="msg ko" hidden>Este enlace ya se ha usado o no es válido. Pide uno nuevo a Claude.</div>
+
+<form id="f" hidden autocomplete="off">
+  <div class="card">
+    <strong>WooCommerce</strong>
+    <p class="sub">WooCommerce › Ajustes › Avanzado › REST API › Añadir clave (permisos Lectura/Escritura).</p>
+    <label for="ck">Clave de cliente (ck_…)</label>
+    <input id="ck" required autocapitalize="off" spellcheck="false" autocomplete="off">
+    <label for="cs">Clave secreta de cliente (cs_…)</label>
+    <input id="cs" required autocapitalize="off" spellcheck="false" autocomplete="off">
+  </div>
+  <div class="card">
+    <details>
+      <summary>Opcional · WordPress (textos de fotos y menús)</summary>
+      <p class="sub">Usuarios › Perfil › Contraseñas de aplicación › nombre «Claude» › Añadir nueva.</p>
+      <label for="wu">Usuario de WordPress</label>
+      <input id="wu" autocapitalize="off" spellcheck="false" autocomplete="off">
+      <label for="wp">Contraseña de aplicación</label>
+      <input id="wp" autocapitalize="off" spellcheck="false" autocomplete="off">
+    </details>
+  </div>
+  <button id="b" type="submit">Guardar</button>
+  <div id="err" class="msg ko" hidden></div>
+</form>
+
+<div id="hecho" hidden></div>
+</main>
+<script>
+{
+  const URL_FN = 'https://yxvwvyddyajjfcfxdjrb.supabase.co/functions/v1/alta_claves_web';
+  const t = (location.hash.match(/t=([0-9a-f]+)/) || [])[1] || '';
+  const $ = id => document.getElementById(id);
+  const llamar = body => fetch(URL_FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.json().catch(() => ({ ok: false, error: 'red' })));
+
+  llamar({ t, solo_comprobar: true }).then(r => {
+    $('cargando').hidden = true;
+    if (r.ok) $('f').hidden = false; else $('caducado').hidden = false;
+  }).catch(() => { $('cargando').textContent = 'Sin conexión con Supabase. Vuelve a intentarlo.'; });
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const ck = $('ck').value.trim(), cs = $('cs').value.trim();
+    $('err').hidden = true;
+    if (!ck.startsWith('ck_') || !cs.startsWith('cs_')) {
+      $('err').textContent = 'La primera clave tiene que empezar por ck_ y la segunda por cs_.';
+      $('err').hidden = false; return;
+    }
+    $('b').disabled = true; $('b').textContent = 'Guardando y probando…';
+    let r;
+    try { r = await llamar({ t, ck, cs, wu: $('wu').value.trim(), wp: $('wp').value.trim() }); }
+    catch { r = { ok: false, error: 'red' }; }
+    if (!r.ok) {
+      $('b').disabled = false; $('b').textContent = 'Guardar';
+      $('err').textContent = r.error === 'caducado' ? 'El enlace ha caducado. Pide uno nuevo a Claude.' : 'No se ha podido guardar (' + r.error + '). Vuelve a intentarlo.';
+      $('err').hidden = false; return;
+    }
+    $('f').remove();
+    const h = $('hecho'); h.hidden = false;
+    const linea = (bien, txt) => { const d = document.createElement('div'); d.className = 'msg ' + (bien ? 'ok' : 'ko'); d.textContent = txt; h.append(d); };
+    linea(r.woo === 200, r.woo === 200 ? '✔ Guardado y probado: la conexión con la tienda funciona.' : 'Guardado, pero la prueba con la tienda ha dado código ' + r.woo + '. Díselo a Claude.');
+    if (r.wp !== null && r.wp !== undefined) linea(r.wp === 200, r.wp === 200 ? '✔ Contraseña de aplicación de WordPress correcta.' : 'La contraseña de WordPress ha dado código ' + r.wp + '.');
+    const p = document.createElement('p'); p.textContent = 'Ya puedes cerrar esta página y decirle a Claude «ya».'; h.append(p);
+    history.replaceState(null, '', location.pathname);
+  });
+}
+</script>
+</body>
+</html>
