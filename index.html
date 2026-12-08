@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-title" content="Reparo Novo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="boot.css?v=202612081542">
+<link rel="stylesheet" href="boot.css?v=202612081547">
 <script src="vendor/supabase-2.45.4.js"></script>
-<script src="config.js?v=202612081542"></script>
-<script src="shim.js?v=202612081542"></script>
+<script src="config.js?v=202612081547"></script>
+<script src="shim.js?v=202612081547"></script>
 </head><body>
 
 
@@ -933,7 +933,7 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   DATA.modelos.forEach(m => { if (TEL.includes(m.b)) m.items = m.items.filter(it => !/^Mantenimiento/i.test(it.r)); });
   const by = n => DATA.modelos.find(m => m.m === n && m.b === 'iPhone');
   const MS = 'Se pide a MobileSentrix: pedido antes de las 17:00, llega 2 días laborables después hacia las 13:00.';
-  const PROP = 'Precio puesto el 08/12/2026 en la línea de los chasis (Miguel lo puede ajustar).';
+  const PROP = 'Precio puesto el 08/12/2026 según lo cobrado en SATTPV (Miguel lo puede ajustar).';
   const poner = (n, r, p, wh, nota) => { const m = by(n); if (!m) return;
     m.items = m.items.filter(it => !/^Tapa trasera/.test(it.r));
     const it = {r, p, ts: '24 h', tw: null, wh, prov: 'ms', nota, sat: 0, k: (n + '-' + r).toLowerCase().replace(/[^a-z0-9]+/g, '-')};
@@ -943,8 +943,9 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   Object.entries(CH).forEach(([n, p]) => { const m = by(n); if (m && !m.items.some(x => /^Tapa trasera/.test(x.r)))
     poner(n, 'Tapa trasera · Chasis original de desmontaje', p, 22.1, 'Chasis original de desmontaje (en este modelo la tapa no es desmontable: se cambia el chasis completo). ' + MS + ' ' + PROP); });
   // Cristal trasero (tapa desmontable)
-  const CR = {'iPhone 14': 79, 'iPhone 14 Plus': 89, 'iPhone 15': 89, 'iPhone 15 Plus': 99, 'iPhone 15 Pro': 119, 'iPhone 15 Pro Max': 129,
-    'iPhone 16': 99, 'iPhone 16 Plus': 109, 'iPhone 16 Pro': 129, 'iPhone 16 Pro Max': 139, 'iPhone 17': 139, 'iPhone 17 Pro': 129, 'iPhone 17 Pro Max': 139};
+  // Precios revisados con lo cobrado en SATTPV (08/12/2026): iPhone 15 tapa original de desmontaje 109 € y 119 €; 16 Pro 149 €.
+  const CR = {'iPhone 14': 99, 'iPhone 14 Plus': 109, 'iPhone 15': 119, 'iPhone 15 Plus': 129, 'iPhone 15 Pro': 139, 'iPhone 15 Pro Max': 149,
+    'iPhone 16': 129, 'iPhone 16 Plus': 139, 'iPhone 16 Pro': 149, 'iPhone 16 Pro Max': 159, 'iPhone 17': 159, 'iPhone 17 Pro': 169, 'iPhone 17 Pro Max': 179};
   Object.entries(CR).forEach(([n, p]) => poner(n, 'Tapa trasera · Cristal trasero original de desmontaje', p, 8,
     'Cristal trasero original de desmontaje. En este modelo la tapa es desmontable: se cambia solo el cristal, no el chasis. ' + MS + ' ' + PROP));
 })();
@@ -2061,5 +2062,5 @@ renderList();
 })();
 // ==== FIN REFERENCIAS ====
 </script>
-<script src="boot.js?v=202612081542"></script>
+<script src="boot.js?v=202612081547"></script>
 </body></html>
