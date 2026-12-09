@@ -11,7 +11,8 @@
   const GANA_MIN_TABLET = 50; // Miguel 27/11/2026: en una tablet no se puede ganar menos de 50 €
   const pvp = (c, mg, movil, tablet) => { let p = a9(c / (1 - mg / 100)); if (movil && p - c < GANA_MIN_MOVIL) p = a9(c + GANA_MIN_MOVIL); if (tablet && p - Math.ceil(c) < GANA_MIN_TABLET) p = a9(Math.ceil(c) + GANA_MIN_TABLET); return p; };
   // Miguel 20-21/11/2026: iPhone nuevo = coste + lo mínimo que hay que ganar (80 € hasta 1.200 € de coste, 100 € de 1.200 € en adelante), acabado en 9
-  const pvpIphone = c => a9(Math.ceil(c) + (c < 1200 ? 80 : 100));
+  // Miguel 09/12/2026: desde 1.200 € de coste se ganan 120 € (antes 100 €).
+  const pvpIphone = c => a9(Math.ceil(c) + (c < 1200 ? 80 : 120));
   // Miguel 27/11/2026: «hay que ser más competitivo en las Samsung» → tablets Samsung = coste + 50 € (hasta 300 €), + 70 € (300–800 €), + 100 € (desde 800 €), acabado en 9
   // Miguel 27/11/2026: en las Galaxy Tab S11 y S12 hay que ganar como mínimo 150 €
   const pvpTabSamsung = (c, n) => a9(Math.ceil(c) + Math.max(c < 300 ? 50 : c < 800 ? 70 : 100, /Tab S1[12]\b/i.test(n || '') ? 150 : 0));
