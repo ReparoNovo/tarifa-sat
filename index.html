@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-title" content="Reparo Novo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="boot.css?v=202612081547">
+<link rel="stylesheet" href="boot.css?v=202612100919">
 <script src="vendor/supabase-2.45.4.js"></script>
-<script src="config.js?v=202612081547"></script>
-<script src="shim.js?v=202612081547"></script>
+<script src="config.js?v=202612100919"></script>
+<script src="shim.js?v=202612100919"></script>
 </head><body>
 
 
@@ -950,6 +950,14 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
     'Cristal trasero original de desmontaje. En este modelo la tapa es desmontable: se cambia solo el cristal, no el chasis. ' + MS + ' ' + PROP));
 })();
 // ==== FIN TAPAS IPHONE ====
+// ==== S23 FE v1 ==== (Miguel 10/12/2026) PCB de carga original del Galaxy S23 FE a 65 €.
+(() => {
+  let m = DATA.modelos.find(x => x.b === 'Samsung' && x.m === 'Galaxy S23 FE');
+  if (!m) { m = {m: 'Galaxy S23 FE', b: 'Samsung', items: []}; const j = DATA.modelos.findIndex(x => x.b === 'Samsung' && x.m === 'Galaxy S23 Ultra'); DATA.modelos.splice(j < 0 ? DATA.modelos.length : j + 1, 0, m); }
+  m.items = m.items.filter(it => it.r !== 'Conector de carga · Original');
+  m.items.unshift({r: 'Conector de carga · Original', p: 65, ts: '24 h', tw: '48 h', wh: 10.9, prov: 'esm', nota: 'PCB (placa) de carga original. Precio fijado por Miguel (10/12/2026).', sat: (window.RN_SAT || {})['Galaxy S23 FE|Conector de carga · Original'] || 0, k: 'galaxy-s23-fe-conector-de-carga-original'});
+})();
+// ==== FIN S23 FE ====
 // ==== FIN PRECIOS FIJOS ====
 const BRANDS = ['Todas','iPhone','Samsung','Xiaomi','Otras Android','iPad','Tablet','Portátil','Ordenador','Consola','Mandos','Reloj / audio'];
 let brand = 'Todas', cur = null;
@@ -2062,5 +2070,5 @@ renderList();
 })();
 // ==== FIN REFERENCIAS ====
 </script>
-<script src="boot.js?v=202612081547"></script>
+<script src="boot.js?v=202612100919"></script>
 </body></html>
