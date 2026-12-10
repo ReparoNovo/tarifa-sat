@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-title" content="Reparo Novo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="boot.css?v=202612100919">
+<link rel="stylesheet" href="boot.css?v=202612101924">
 <script src="vendor/supabase-2.45.4.js"></script>
-<script src="config.js?v=202612100919"></script>
-<script src="shim.js?v=202612100919"></script>
+<script src="config.js?v=202612101924"></script>
+<script src="shim.js?v=202612101924"></script>
 </head><body>
 
 
@@ -958,6 +958,34 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   m.items.unshift({r: 'Conector de carga · Original', p: 65, ts: '24 h', tw: '48 h', wh: 10.9, prov: 'esm', nota: 'PCB (placa) de carga original. Precio fijado por Miguel (10/12/2026).', sat: (window.RN_SAT || {})['Galaxy S23 FE|Conector de carga · Original'] || 0, k: 'galaxy-s23-fe-conector-de-carga-original'});
 })();
 // ==== FIN S23 FE ====
+// ==== TASADOR CeX 10/12/2026 ==== (Miguel 10/12/2026: actualizar el tasador y añadir la gama 18). Cifras de CeX España:
+// vale = lo que paga CeX en vale por grado B, efe = en efectivo (grado B), valeA = vale por grado A. est = orientativo.
+(() => {
+  const T = DATA.tas; if (!T) return;
+  T.fecha = '10/12/2026 (CeX)'; T.ref = 'CeX España, grado B (normal) y A (perfecto), 10/12/2026';
+  const put = (m, cap, vale, efe, valeA, est) => {
+    const L = T.modelos; let t = L.find(x => x.m === m && x.cap === cap);
+    if (!t) { t = {m, cap, vale, efe, pant: null, valeA}; let j = -1; L.forEach((x, i) => { if (x.m === m) j = i; }); if (j < 0) L.forEach((x, i) => { if (x.m.startsWith(m.split(' ').slice(0, 2).join(' '))) j = i; }); L.splice(j < 0 ? L.length : j + 1, 0, t); }
+    Object.assign(t, {vale, efe, valeA}); if (est) t.est = true; else delete t.est;
+  };
+  put('iPhone 14', '128GB', 247, 210, 280); put('iPhone 14', '256GB', 281, 239, 345); put('iPhone 14', '512GB', 321, 273, null);
+  put('iPhone 14 Plus', '128GB', 268, 228, 310); put('iPhone 14 Plus', '256GB', 308, 262, null);
+  put('iPhone 15', '128GB', 318, 270, 365); put('iPhone 15', '256GB', 361, 307, 405); put('iPhone 15', '512GB', 435, 370, null);
+  put('iPhone 15 Pro', '128GB', 402, 342, 460); put('iPhone 15 Pro', '256GB', 452, 384, 552); put('iPhone 15 Pro', '512GB', 485, 413, null); put('iPhone 15 Pro', '1TB', 536, 456, null);
+  put('iPhone 15 Pro Max', '256GB', 504, 434, 590);
+  put('iPhone 16', '128GB', 418, 356, 469); put('iPhone 16', '256GB', 469, 399, 515); put('iPhone 16', '512GB', 552, 470, 615);
+  put('iPhone 16 Plus', '128GB', 486, 418, 522); put('iPhone 16 Plus', '256GB', 522, 449, 558);
+  put('iPhone 16 Pro', '128GB', 532, 458, 604); put('iPhone 16 Pro', '256GB', 576, 496, 648); put('iPhone 16 Pro', '512GB', 630, 542, null); put('iPhone 16 Pro', '1TB', 756, 651, null);
+  put('iPhone 16 Pro Max', '256GB', 576, 496, 666); put('iPhone 16 Pro Max', '512GB', 630, 542, null); put('iPhone 16 Pro Max', '1TB', 702, 604, null);
+  put('iPhone 17', '256GB', 536, 456, 569); put('iPhone 17', '512GB', 603, 513, 670);
+  put('iPhone 17 Pro Max', '512GB', 820, 698, 921);
+  // Gama 18 (nueva)
+  put('iPhone 18 Pro', '256GB', 904, 769, 938); put('iPhone 18 Pro', '512GB', 1038, 883, 1105);
+  put('iPhone 18 Pro', '1TB', 1340, 1140, 1407); put('iPhone 18 Pro', '2TB', 1775, 1510, 1876);
+  put('iPhone 18 Pro Max', '256GB', 1170, 1050, 1209); put('iPhone 18 Pro Max', '512GB', 1221, 1105, 1295);
+  put('iPhone 18 Pro Max', '1TB', 1591, 1440, 1665); put('iPhone 18 Pro Max', '2TB', 2060, 1865, 2183, true);
+})();
+// ==== FIN TASADOR CeX ====
 // ==== FIN PRECIOS FIJOS ====
 const BRANDS = ['Todas','iPhone','Samsung','Xiaomi','Otras Android','iPad','Tablet','Portátil','Ordenador','Consola','Mandos','Reloj / audio'];
 let brand = 'Todas', cur = null;
@@ -2070,5 +2098,5 @@ renderList();
 })();
 // ==== FIN REFERENCIAS ====
 </script>
-<script src="boot.js?v=202612100919"></script>
+<script src="boot.js?v=202612101924"></script>
 </body></html>
