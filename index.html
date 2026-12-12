@@ -991,6 +991,8 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
 (() => {
   const B = ['iPhone', 'Samsung', 'Xiaomi', 'Otras Android', 'iPad', 'Tablet', 'Reloj / audio'];
   DATA.modelos.forEach(m => { if (B.includes(m.b)) m.items = m.items.filter(it => !/^(Traspaso de datos|Limpieza conector)/i.test(it.r)); });
+  // Miguel 12/12/2026: en consolas no existe «Limpieza de conector».
+  DATA.modelos.forEach(m => { if (m.b === 'Consola') m.items = m.items.filter(it => !/^Limpieza conector/i.test(it.r)); });
 })();
 // ==== FIN SIN TRASPASO NI LIMPIEZA ====
 // ==== FIN PRECIOS FIJOS ====
