@@ -986,6 +986,13 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   put('iPhone 18 Pro Max', '1TB', 1591, 1440, 1665); put('iPhone 18 Pro Max', '2TB', 2060, 1865, 2183, true);
 })();
 // ==== FIN TASADOR CeX ====
+// ==== SIN TRASPASO NI LIMPIEZA POR MODELO ==== (Miguel 11/12/2026) El traspaso de datos y la limpieza de conector son genéricos
+// (están en «Servicios generales · Móvil / tablet»): se quitan de cada modelo de móvil, tablet, iPad y reloj.
+(() => {
+  const B = ['iPhone', 'Samsung', 'Xiaomi', 'Otras Android', 'iPad', 'Tablet', 'Reloj / audio'];
+  DATA.modelos.forEach(m => { if (B.includes(m.b)) m.items = m.items.filter(it => !/^(Traspaso de datos|Limpieza conector)/i.test(it.r)); });
+})();
+// ==== FIN SIN TRASPASO NI LIMPIEZA ====
 // ==== FIN PRECIOS FIJOS ====
 const BRANDS = ['Todas','iPhone','Samsung','Xiaomi','Otras Android','iPad','Tablet','Portátil','Ordenador','Consola','Mandos','Reloj / audio'];
 let brand = 'Todas', cur = null;
