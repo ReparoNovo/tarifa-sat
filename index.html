@@ -958,6 +958,12 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   m.items.unshift({r: 'Conector de carga · Original', p: 65, ts: '24 h', tw: '48 h', wh: 10.9, prov: 'esm', nota: 'PCB (placa) de carga original. Precio fijado por Miguel (10/12/2026).', sat: (window.RN_SAT || {})['Galaxy S23 FE|Conector de carga · Original'] || 0, k: 'galaxy-s23-fe-conector-de-carga-original'});
 })();
 // ==== FIN S23 FE ====
+// ==== POCO C65 PANTALLA ORIGINAL ==== (Miguel 14/12/2026: la pantalla original del Poco C65 a 69 €)
+(() => {
+  const m = DATA.modelos.find(x => x.b === 'Xiaomi' && x.m === 'Poco C65'); if (!m) return;
+  const it = m.items.find(x => x.r === 'Pantalla · Original'); if (it) it.p = 69;
+})();
+// ==== FIN POCO C65 ====
 // ==== TASADOR CeX 10/12/2026 ==== (Miguel 10/12/2026: actualizar el tasador y añadir la gama 18). Cifras de CeX España:
 // vale = lo que paga CeX en vale por grado B, efe = en efectivo (grado B), valeA = vale por grado A. est = orientativo.
 (() => {
