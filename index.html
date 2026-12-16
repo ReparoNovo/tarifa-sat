@@ -972,6 +972,14 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   m.items.unshift({r: 'Pantalla · Original', p: 129, ts: '24 h', tw: '48 h', wh: 17.3, prov: 'esm', nota: 'Original con marco: más rápida y sin esperar a que seque el pegamento. Precio fijado por Miguel (15/12/2026).', sat: 0, k: 'redmi-note-15-pantalla-original'});
 })();
 // ==== FIN REDMI NOTE 15 ====
+// ==== IPHONE 13 MINI FLEX DE CARGA ==== (Miguel 16/12/2026: flex de carga del iPhone 13 mini a 69 €)
+(() => {
+  const m = DATA.modelos.find(x => x.b === 'iPhone' && x.m === 'iPhone 13 mini'); if (!m) return;
+  const it = m.items.find(x => x.r === 'Conector de carga · Compatible');
+  if (it) { it.p = 69; it.nota = 'Flex de carga (en iPhone el conector va en un flex, no se suelda). Precio fijado por Miguel (16/12/2026).'; }
+  else m.items.push({r: 'Conector de carga · Compatible', p: 69, ts: '24 h', tw: '48 h', wh: 22.4, prov: 'esm', nota: 'Flex de carga (en iPhone el conector va en un flex, no se suelda). Precio fijado por Miguel (16/12/2026).', sat: 0, k: 'iphone-13-mini-conector-de-carga-compatible'});
+})();
+// ==== FIN IPHONE 13 MINI FLEX ====
 // ==== TASADOR CeX 10/12/2026 ==== (Miguel 10/12/2026: actualizar el tasador y añadir la gama 18). Cifras de CeX España:
 // vale = lo que paga CeX en vale por grado B, efe = en efectivo (grado B), valeA = vale por grado A. est = orientativo.
 (() => {
