@@ -95,7 +95,7 @@
       && (!f.g5 || x.g5) && (!f.tienda || x.ti)
       && (!f.so || (f.so === 'win' ? /win/i.test(x.so || x.n) : f.so === 'sin' ? /sin sistema|freedos/i.test(x.so || x.n) : f.so === 'mac' ? x.mc === 'Apple' : /chrome/i.test(x.so || x.n)))
       && txt.every(w => x.n.toLowerCase().includes(w)));
-    r.forEach(x => { x._mg = margenDe(x); x._pvp = ((x.t === 'm' || x.t === 't') && x.mc === 'Apple' && f.mg === '') ? pvpIphone(x.c) : (x.t === 't' && x.mc === 'Samsung' && f.mg === '') ? pvpTabSamsung(x.c, x.n) : pvp(x.c, x._mg, x.t === 'm', x.t === 't'); });
+    r.forEach(x => { x._mg = margenDe(x); x._pvp = (x.pv && f.mg === '') ? x.pv /* PVP fijado por Miguel (29/12/2026) */ : ((x.t === 'm' || x.t === 't') && x.mc === 'Apple' && f.mg === '') ? pvpIphone(x.c) : (x.t === 't' && x.mc === 'Samsung' && f.mg === '') ? pvpTabSamsung(x.c, x.n) : pvp(x.c, x._mg, x.t === 'm', x.t === 't'); });
     if (f.max !== '') r = r.filter(x => x._pvp <= +f.max);
     r.sort(f.ord === 'ram' ? (a, b) => (b.ram || 0) - (a.ram || 0) || a.c - b.c : f.ord === 'alm' ? (a, b) => (b.alm || 0) - (a.alm || 0) || a.c - b.c : (a, b) => a.c - b.c);
     // el más barato del mismo modelo entre proveedores
