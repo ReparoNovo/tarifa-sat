@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-title" content="Reparo Novo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="boot.css?v=202612101924">
+<link rel="stylesheet" href="boot.css?v=202612301351">
 <script src="vendor/supabase-2.45.4.js"></script>
-<script src="config.js?v=202612101924"></script>
-<script src="shim.js?v=202612101924"></script>
+<script src="config.js?v=202612301351"></script>
+<script src="shim.js?v=202612301351"></script>
 </head><body>
 
 
@@ -980,6 +980,14 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   else m.items.push({r: 'Conector de carga · Compatible', p: 69, ts: '24 h', tw: '48 h', wh: 22.4, prov: 'esm', nota: 'Flex de carga (en iPhone el conector va en un flex, no se suelda). Precio fijado por Miguel (16/12/2026).', sat: 0, k: 'iphone-13-mini-conector-de-carga-compatible'});
 })();
 // ==== FIN IPHONE 13 MINI FLEX ====
+// ==== REDMI NOTE 11 PCB CARGA ==== (Miguel 30/12/2026: PCB de carga original del Redmi Note 11 a 55 €)
+(() => {
+  const m = DATA.modelos.find(x => x.b === 'Xiaomi' && x.m === 'Redmi Note 11'); if (!m) return;
+  const it = m.items.find(x => x.r === 'Conector de carga · Original');
+  if (it) { it.p = 55; it.nota = 'PCB (placa) de carga original. Precio fijado por Miguel (30/12/2026).'; }
+  else m.items.push({r: 'Conector de carga · Original', p: 55, ts: '24 h', tw: '48 h', wh: 10.9, prov: 'esm', nota: 'PCB (placa) de carga original. Precio fijado por Miguel (30/12/2026).', sat: 0, k: 'redmi-note-11-conector-de-carga-original'});
+})();
+// ==== FIN REDMI NOTE 11 PCB CARGA ====
 // ==== TASADOR CeX 10/12/2026 ==== (Miguel 10/12/2026: actualizar el tasador y añadir la gama 18). Cifras de CeX España:
 // vale = lo que paga CeX en vale por grado B, efe = en efectivo (grado B), valeA = vale por grado A. est = orientativo.
 (() => {
@@ -2129,5 +2137,5 @@ renderList();
 })();
 // ==== FIN REFERENCIAS ====
 </script>
-<script src="boot.js?v=202612101924"></script>
+<script src="boot.js?v=202612301351"></script>
 </body></html>
