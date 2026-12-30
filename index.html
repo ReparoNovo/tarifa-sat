@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-title" content="Reparo Novo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="boot.css?v=202612301351">
+<link rel="stylesheet" href="boot.css?v=202612301406">
 <script src="vendor/supabase-2.45.4.js"></script>
-<script src="config.js?v=202612301351"></script>
-<script src="shim.js?v=202612301351"></script>
+<script src="config.js?v=202612301406"></script>
+<script src="shim.js?v=202612301406"></script>
 </head><body>
 
 
@@ -988,6 +988,13 @@ DATA.modelos.forEach(m => m.items.forEach(it => { if (/^Tapa trasera/.test(it.r)
   else m.items.push({r: 'Conector de carga · Original', p: 55, ts: '24 h', tw: '48 h', wh: 10.9, prov: 'esm', nota: 'PCB (placa) de carga original. Precio fijado por Miguel (30/12/2026).', sat: 0, k: 'redmi-note-11-conector-de-carga-original'});
 })();
 // ==== FIN REDMI NOTE 11 PCB CARGA ====
+// ==== NO APPLE WATCH ==== (Miguel 30/12/2026: no reparamos Apple Watch)
+(() => {
+  DATA.modelos.filter(m => m.b === 'Reloj / audio' && /^Watch /.test(m.m)).forEach(m => m.items.forEach(it => {
+    it.nota = '⚠️ NO REPARAMOS APPLE WATCH (Miguel 30/12/2026). Precio solo de referencia.' + (it.nota ? ' ' + it.nota : '');
+  }));
+})();
+// ==== FIN NO APPLE WATCH ====
 // ==== TASADOR CeX 10/12/2026 ==== (Miguel 10/12/2026: actualizar el tasador y añadir la gama 18). Cifras de CeX España:
 // vale = lo que paga CeX en vale por grado B, efe = en efectivo (grado B), valeA = vale por grado A. est = orientativo.
 (() => {
@@ -2137,5 +2144,5 @@ renderList();
 })();
 // ==== FIN REFERENCIAS ====
 </script>
-<script src="boot.js?v=202612301351"></script>
+<script src="boot.js?v=202612301406"></script>
 </body></html>
